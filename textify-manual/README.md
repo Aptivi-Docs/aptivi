@@ -12,6 +12,12 @@ Welcome to Textify! It's a C# library that allows you to manipulate with text in
 Below is the release history of the library:
 
 {% updates format="full" %}
+{% update date="2026-11-30" %}
+## <mark style="color:$primary;">v2.14.3</mark>
+
+<mark style="color:yellow;">Improved Unicode query performance</mark>
+{% endupdate %}
+
 {% update date="2026-07-06" %}
 ## <mark style="color:$primary;">v2.14.2.1</mark>
 
