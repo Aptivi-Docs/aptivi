@@ -192,3 +192,15 @@ When no `UID` property is specified in the vCard file, it's empty, so it's assum
 {% endhint %}
 
 </details>
+
+<details>
+
+<summary>Accessing agent cards</summary>
+
+Sometimes, you may come across a vCard file that consists of multiple agents.
+
+You can easily access all agent cards within a property in your `Card` instance using a property called `AgentCards`.
+
+In addition to accessing all agent cards, you can also perform operations on it, such as addition or deletion, since this property returns a list of agent cards.
+
+</details>

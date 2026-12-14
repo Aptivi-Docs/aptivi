@@ -377,3 +377,24 @@ The above properties have been moved from `ValueInfo`'s `Property` property and 
 {% endhint %}
 
 </details>
+
+<details>
+
+<summary>Moved agents to their own property</summary>
+
+```csharp
+public enum CardPartsArrayEnum
+{
+    (...)
+    Agents,
+    (...)
+}
+```
+
+```csharp
+public class AgentInfo : BaseCardPartInfo, IEquatable<AgentInfo> { }
+```
+
+We've moved agent properties from an individual base card part info to a separate property so that you can access agents in the same way as nested cards. We've added a new property, `AgentCards`, so that you can more easily access agents.
+
+</details>
