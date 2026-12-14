@@ -12,6 +12,12 @@ Aptivestigate is a C# library that allows you to log events in your applications
 Below is the release history of the library:
 
 {% updates format="full" %}
+{% update date="2026-12-13" %}
+## <mark style="color:$primary;">v1.4.0</mark>
+
+<mark style="color:yellow;">Updated logging libraries</mark>
+{% endupdate %}
+
 {% update date="2026-04-26" %}
 ## <mark style="color:$primary;">v1.3.3</mark>
 
