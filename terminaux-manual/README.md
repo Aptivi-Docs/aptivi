@@ -14,6 +14,28 @@ Terminaux is a library that contains all the common and the extra console tools 
 Below is the release history of the library:
 
 {% updates format="full" %}
+{% update date="2026-12-17" %}
+## <mark style="color:$primary;">v8.11.0</mark>
+
+<mark style="color:green;">Added infobox rendering functions for different types</mark>
+
+<mark style="color:green;">Added color controls for the color wheel</mark>
+
+<mark style="color:yellow;">Made binding reader keys easier</mark>
+
+<mark style="color:yellow;">Merged argument info and executor to one class</mark>
+
+<mark style="color:yellow;">General improvements and bug fixes</mark>
+
+<mark style="color:red;">Removed property that controls printed defaults</mark>
+{% endupdate %}
+
+{% update date="2026-11-22" %}
+## <mark style="color:$primary;">v8.10.0.1</mark>
+
+<mark style="color:yellow;">Fixed console resize handler not stopping</mark>
+{% endupdate %}
+
 {% update date="2026-11-16" %}
 ## <mark style="color:$primary;">v8.10.0</mark>
 

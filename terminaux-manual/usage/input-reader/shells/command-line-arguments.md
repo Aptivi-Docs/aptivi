@@ -9,7 +9,7 @@ An application can be invoked either without the command-line arguments or with 
 
 All arguments that are to be parsed will have to be prepended with a prefix, `--`. For example, if you want to pass `noparse` as an argument, use `--noparse`. Those arguments will be parsed upon calling the argument parser.
 
-The argument parser can be found in the `ArgumentParse` class with the `ParseArguments()` function. You can typically call that in the application entry point, but you'll have to specify the list of arguments with their `ArgumentInfo` class instances. Here's when argument structure comes into play.
+The argument parser can be found in the `ArgumentParse` class with the `ParseArguments()` function. You can typically call that in the application entry point, but you'll have to specify the list of arguments with their `BaseArgument` class instances. Here's when argument structure comes into play.
 
 ***
 
@@ -18,17 +18,24 @@ The argument parser can be found in the `ArgumentParse` class with the `ParseArg
 To make a dictionary of arguments, which will be required by several command-line argument tools, you'll have to first create a list of arguments, just like this:
 
 ```csharp
-private static readonly Dictionary<string, ArgumentInfo> arguments = new()
-{
-    { "verbose", new("verbose", "Enables verbose mode", new VerboseArgument()) }
-};
+private static readonly BaseArgument[] arguments =
+[
+    new VerboseArgument(),
+    new TestRedirectArgument()
+];
 ```
 
-To create an `ArgumentExecutor` class, you'll have to create a deriving class first, with the minimal structure being:
+To create an `BaseArgument` class, you'll have to create a deriving class first, with the minimal structure being:
 
 ```csharp
-internal class VerboseArgument : ArgumentExecutor, IArgument
+internal class VerboseArgument : BaseArgument, IArgument
 {
+    public override string Argument =>
+        "verbose";
+
+    public override string HelpDefinition =>
+        "Enables verbose mode";
+
     public override void Execute(ArgumentParameters parameters)
     {
         // Some argument code
@@ -36,12 +43,7 @@ internal class VerboseArgument : ArgumentExecutor, IArgument
 }
 ```
 
-After defining this class, you can create a new instance out of it and add it to the dictionary as shown above. ArgumentInfo allows you to use the two constructors defined below to define a new instance of the argument info class:
-
-```csharp
-public ArgumentInfo(string Argument, string HelpDefinition, ArgumentExecutor? ArgumentBase, bool Obsolete = false)
-public ArgumentInfo(string Argument, string HelpDefinition, CommandArgumentInfo[]? ArgArgumentInfo, ArgumentExecutor? ArgumentBase, bool Obsolete = false)
-```
+After defining this class, you can create a new instance out of it and add it to the array as shown above.
 
 Specify an argument without the `--` marks, a help definition, and a new instance of your newly-defined argument executor class. In addition to that, you can optionally specify an array of argument information classes, whose structure is already explained in the below page:
 

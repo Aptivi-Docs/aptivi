@@ -408,3 +408,90 @@ You'll now have to manage the network connection types yourself.
 {% endhint %}
 
 </details>
+
+***
+
+## <mark style="color:$primary;">From 8.8.x to 8.11.x</mark>
+
+Between the 8.8.x and 8.11.x version range, we've made the following breaking changes:
+
+<details>
+
+<summary>Merged argument info and executor classes</summary>
+
+{% code title="ArgumentInfo.cs" %}
+```csharp
+public class ArgumentInfo { }
+```
+{% endcode %}
+
+{% code title="ArgumentParse.cs" %}
+```csharp
+public static void ParseArguments(string[]? ArgumentsInput, Dictionary<string, ArgumentInfo> arguments) { }
+public static bool IsArgumentPassed(string[]? ArgumentsInput, string argumentName, Dictionary<string, ArgumentInfo> arguments) { }
+```
+{% endcode %}
+
+{% code title="ArgumentsParser.cs" %}
+```csharp
+public static (ProvidedArgumentsInfo? satisfied, ProvidedArgumentsInfo[] total) ParseArgumentArguments(string ArgumentText, Dictionary<string, ArgumentInfo> argsDict) { }
+```
+{% endcode %}
+
+{% code title="ArgumentHelpPrint.cs" %}
+```csharp
+public static void ShowArgsHelp(Dictionary<string, ArgumentInfo> arguments) { }
+public static void ShowArgsHelp(string Argument, Dictionary<string, ArgumentInfo> arguments, bool simple = false) { }
+```
+{% endcode %}
+
+We've merged the argument info and executor classes, causing arguments to be able to be defined more easily. We've removed the `ArgumentInfo` class, and renamed the `ArgumentExecutor` class to `BaseArgument` to be consistent with command definition.
+
+{% hint style="info" %}
+You'll have to manually override the appropriate properties in the argument class and move their own definitions from the `ArgumentInfo` constructor calls to the correct properties, overriding any remaining properties as needed, and changing the inheritance of `ArgumentExecutor` to `BaseArgument`. Then, change the associated classes so that properties hold the correct return type (`BaseArgument[]` for the argument list variable). Depending on how large the application is, this can take from an average of 10 minutes to more than 4 hours to complete.
+{% endhint %}
+
+</details>
+
+<details>
+
+<summary>Removed "printed" default property</summary>
+
+{% code title="TermReaderSettings.cs" %}
+```csharp
+public bool PrintDefaultValue { get; set; }
+public string DefaultValueFormat { get; set; }
+```
+{% endcode %}
+
+We've removed the "printed" default property because you can already use the `{0}` designator within your prompt string to replace it with the default value. This is part of fixing a bug where prompts can be rendered incorrectly if such designator is used.
+
+{% hint style="info" %}
+You'll need to change the input prompt so that it displays the default value supplied by the caller, if you want to display it, by placing the `{0}` designator somewhere.
+{% endhint %}
+
+</details>
+
+<details>
+
+<summary>Removed <code>ExecuteDumb()</code></summary>
+
+{% code title="BaseCommand.cs" %}
+```csharp
+public virtual int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue) { }
+```
+{% endcode %}
+
+{% code title="ICommand.cs" %}
+```csharp
+int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue);
+```
+{% endcode %}
+
+We've removed the `ExecuteDumb()` function from both the base command virtual class and the command interface, as that may cause code repetition in various scenarios, and can be hard to maintain.
+
+{% hint style="info" %}
+We recommend checking the value of `ConsoleWrapperTools.Wrapper.IsDumb` so that you can introduce an alternative path effortlessly, instead of overriding the above function.
+{% endhint %}
+
+</details>

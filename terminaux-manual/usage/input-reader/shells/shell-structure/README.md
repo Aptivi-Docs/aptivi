@@ -212,16 +212,9 @@ You can override additional properties available to you below, depending on your
 
 <summary>Supporting dumb consoles</summary>
 
-To support dumb consoles that don't support positioning or complex console functions, you can override `ExecuteDumb()`:
+To support dumb consoles that don't support positioning or complex console functions, you can introduce an alternative path in the `Execute()` function for dumb consoles. You can check to see if the program is being run on a dumb console with `ConsoleWrapperTools.Wrapper.IsDumb`.
 
-```csharp
-public override void ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-```
-
-{% hint style="info" %}
-If you want to support redirection or wrapping, you must either take dumb console support into account on the `Execute()` function by not calling any of the below console wrappers, or you must override the `ExecuteDumb()` function shown above to be compatible with the dumb consoles.
-
-The following wrappers should not be called (explicitly and implicitly) on that function:
+For dumb consoles, the following wrappers should not be called (explicitly and implicitly):
 
 * `CursorLeft` (set)
 * `CursorTop` (set)
@@ -240,7 +233,6 @@ The following wrappers should not be called (explicitly and implicitly) on that 
 * `ResetColor()`
 * `SetCursorPosition()`
 * `SetOut()`
-{% endhint %}
 
 </details>
 

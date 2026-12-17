@@ -51,6 +51,10 @@ You can also erase them manually if you have an info box instance using the `Era
 If you provided increment as a ref variable, all the arguments that come after it will be required.
 {% endhint %}
 
+{% hint style="info" %}
+If you want to render both modal and non-modal informational boxes easily, you can use the `RenderInfoBox*()` functions from the below classes, but you'll need to provide some extra information, such as the index of selected choice in the case of selection, or the selected date with input mode in the case of date.
+{% endhint %}
+
 ***
 
 ## <mark style="color:$primary;">Modal informational boxes</mark>
